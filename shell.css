@@ -1,0 +1,3 @@
+/* MainWindow sits beneath the Claude WebContentsView: do not paint a second base. */
+html, body, #root { background: transparent !important; }
+#boot-placeholder-sidebar { background: transparent !important; }

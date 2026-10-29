@@ -1,0 +1,49 @@
+"""Check theme changes in Chromium without opening the personal app profile."""
+from pathlib import Path
+import subprocess
+import tempfile
+
+css = (Path(__file__).parent / 'glass.css').read_text()
+with tempfile.TemporaryDirectory(prefix='claude-glass-theme-') as directory:
+    page = Path(directory) / 'test.html'
+    page.write_text('''<!doctype html><style>
+    [data-mode=light] { color-scheme: light; }
+    [data-mode=dark] { color-scheme: dark; }
+    [data-cds-dock-masked] [data-cds-dock-group] { background: rgb(25,25,25); }
+    .rounded-composer { background: rgb(48,48,48); }
+    </style><style>''' + css + '''</style>
+    <div id="root"><div class="cds-root contents"><div class="root"><div class="grid w-full overflow-hidden bg-surface-1">
+    <aside class="dframe-sidebar"><div data-testid="sidebar"><span>Foreground</span></div></aside>
+    <main class="dframe-content"><div class="tiles-shell"></div>
+    <section class="epitaxy-prompt" data-cds-dock-masked>
+    <div data-cds-dock-group><div class="rounded-composer"><div contenteditable="true">Prompt</div></div></div>
+    <button style="background:rgb(100,110,120)">Control</button></section><video></video></main></div></div></div></div>
+    <script>
+    const sidebar = document.querySelector('.dframe-sidebar');
+    for (const theme of ['light', 'dark', 'light']) {
+      document.documentElement.dataset.mode = theme;
+      const expectedBody = theme === 'light' ? 'rgba(255, 255, 255, 0.5)' : 'rgba(36, 36, 36, 0.5)';
+      const expectedSidebar = theme === 'light' ? 'rgba(245, 245, 245, 0.2)' : 'rgba(30, 30, 30, 0.2)';
+      if (getComputedStyle(document.body).backgroundColor !== expectedBody ||
+          getComputedStyle(sidebar).backgroundColor !== expectedSidebar ||
+          getComputedStyle(sidebar.firstElementChild).opacity !== '1' ||
+          getComputedStyle(document.querySelector('main')).backgroundColor !== 'rgba(0, 0, 0, 0)' ||
+          getComputedStyle(document.querySelector('button')).backgroundColor !== 'rgb(100, 110, 120)' ||
+          getComputedStyle(document.querySelector('video')).opacity !== '1' ||
+          getComputedStyle(document.querySelector('.tiles-shell')).backgroundColor !== 'rgba(0, 0, 0, 0)' ||
+          getComputedStyle(document.querySelector('.root > .grid')).backgroundColor !== 'rgba(0, 0, 0, 0)' ||
+          getComputedStyle(document.querySelector('[data-testid=sidebar]')).backgroundColor !== 'rgba(0, 0, 0, 0)' ||
+          getComputedStyle(document.querySelector('[data-cds-dock-group]')).backgroundColor !== 'rgba(0, 0, 0, 0)' ||
+          getComputedStyle(document.querySelector('.rounded-composer')).backgroundColor !== 'rgb(48, 48, 48)') {
+        throw new Error('Incorrect background or foreground opacity in ' + theme);
+      }
+    }
+    document.body.textContent = 'THEME_CHECK_PASSED';
+    </script>''')
+    result = subprocess.run([
+        '/opt/google/chrome/chrome', '--headless', '--no-sandbox', '--disable-gpu',
+        '--no-first-run', '--disable-background-networking',
+        '--user-data-dir=' + directory + '/profile', '--dump-dom', page.as_uri(),
+    ], capture_output=True, text=True, timeout=30, check=True)
+    assert '<body>THEME_CHECK_PASSED</body>' in result.stdout, result.stdout
+print('Light → dark → light: 50% base, 20% sidebar, clear wrappers, and solid controls/media passed.')

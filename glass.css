@@ -1,0 +1,28 @@
+/* One 50% base; foregrounds, cards, menus, and media retain their own opacity. */
+html { background: transparent !important; color-scheme: light dark; }
+html[data-mode="dark"], html.dark, body.darkTheme { color-scheme: dark; }
+html[data-mode="light"], html.light, body.lightTheme { color-scheme: light; }
+body {
+  background-color: light-dark(rgba(255,255,255,.50), rgba(36,36,36,.50)) !important;
+}
+#root, #root > .root, #root > .root > div,
+.fixed.inset-0.bg-page, div.min-h-screen.bg-surface-1,
+main.bg-surface-1, main.bg-bg-100 {
+  background: transparent !important;
+}
+#claude-sidebar, [data-testid="claude-sidebar"], [data-testid="sidebar"] {
+  background-color: light-dark(rgba(245,245,245,.20), rgba(30,30,30,.20)) !important;
+}
+/* Current desktop frame and tile canvas paint their own full-size fills. */
+.root > .grid.bg-surface-1,
+.dframe-content, .tiles-shell {
+  background: transparent !important;
+}
+.dframe-sidebar {
+  background-color: light-dark(rgba(245,245,245,.20), rgba(30,30,30,.20)) !important;
+}
+.dframe-sidebar [data-testid="sidebar"] { background: transparent !important; }
+/* Dock masking enables bg-page around the composer; retain the rounded input fill. */
+.epitaxy-prompt [data-cds-dock-group] {
+  background: transparent !important;
+}
