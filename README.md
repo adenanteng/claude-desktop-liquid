@@ -5,7 +5,7 @@
 **Background-only transparency for Claude Desktop on Linux.**
 
 [![Platform](https://img.shields.io/badge/platform-Linux-333333?style=flat-square)](#compatibility)
-[![Claude Desktop](https://img.shields.io/badge/Claude_Desktop-4.29.0-D97757?style=flat-square)](#compatibility)
+[![Claude Desktop](https://img.shields.io/badge/Claude_Desktop-4.16336.0-D97757?style=flat-square)](#compatibility)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
 Theme-aware surfaces · Solid foregrounds · Guarded updates · Reversible installation
@@ -37,8 +37,8 @@ This is an independent visual customization. It is not an official Anthropic rel
 | Component | Inspected baseline |
 | --- | --- |
 | Distribution | Manjaro Linux |
-| Claude package | `claude-desktop 4.29.0-1` |
-| Application version | `4.29.0` |
+| Claude package | `claude-desktop 4.16336.0-1` |
+| Application version | `4.16336.0` |
 | Bundled Electron | `44.9.3` |
 | Session | Hyprland on Wayland |
 | Optical renderer | Custom Hyprglass `0.11.0-optical-rim` |
@@ -51,7 +51,7 @@ The package layout and exact archive fingerprint are part of the compatibility b
 The supported original `resources/app.asar` SHA-256 is:
 
 ```text
-bf7f4f8fa829a0f21f770127790f322713f3f1bf314745d111a65bda24771fbb
+63da475e9cfb43773ab2d9633869a72c9430dff180afc8cb1ff30d01ce5b1412
 ```
 
 ## Installation
@@ -126,8 +126,8 @@ Opaque application controls keep their normal styling. Making a parent surface t
 
 | Location | Purpose |
 | --- | --- |
-| `~/.local/share/claude-liquid-glass/4.29.0/app/` | Patched application copy |
-| `~/.local/share/claude-liquid-glass/4.29.0/build-info.json` | Original/patched archive fingerprints and modified bundle name |
+| `~/.local/share/claude-liquid-glass/4.16336.0/app/` | Patched application copy |
+| `~/.local/share/claude-liquid-glass/4.16336.0/build-info.json` | Original/patched archive fingerprints and modified bundle name |
 | `~/.local/share/claude-liquid-glass/rollback.py` | Installed rollback helper |
 | `~/.local/bin/claude-liquid-glass` | Guarded launcher |
 | `~/.local/bin/claude-liquid-glass-rollback` | Rollback command |
@@ -180,20 +180,28 @@ Rollback refuses to overwrite launchers edited after installation. Review those 
 
 The copied runtime and recovery backups remain on disk. Remove them manually only after rollback and after confirming that no process is using the copied application directory.
 
+## 2026-11-04 package update
+
+The native patch locations and exact archive fingerprint were reviewed for this package build. JavaScript syntax, rebuilt ASAR integrity, theme fixtures, and a Node-based smoke check of the patched window/CSS hooks passed. The smoke check executes the extracted patched functions with stub window objects; it does not start the application or access account data. The 50% base and 20% sidebar balance is preserved. The existing-conversation composer backdrops were additionally fixed and verified in the running dark-mode conversation view; both themes are covered by the fixture.
+
+After preparation, run `python3 check-window.py` to repeat the window/hook check. A live visual check of every logged-in view and a fresh login/reboot remain unverified for this package update.
+
 ## Testing
 
 ```bash
 python3 check-theme.py
+python3 check-window.py
 python3 check-install.py
 bash -n launch.sh
 bash -n rollback.sh
 ```
 
-- **Theme check:** uses `/opt/google/chrome/chrome` with a temporary profile. Tests both themes, base/sidebar alpha, transparent frame wrappers, solid controls/media, and masked composer wrappers with the rounded input fill retained.
+- **Theme check:** uses `/opt/google/chrome/chrome` with a temporary profile. Tests both themes, base/sidebar alpha, transparent frame wrappers, solid controls/media, masked composer wrappers, and existing-conversation sticky/approval backdrops with the rounded input fill retained.
+- **Window check:** executes the extracted patched constructor/loading functions with stub Electron objects and verifies native transparency plus shell/view CSS registration.
 - **Installer check:** requires the supported installed package and runs against a disposable home. Tests backup/restore, desktop actions, duplicate-install protection, and refusal to overwrite modified launchers.
 - **Preparation checks:** validate exact patch matches, JavaScript syntax, rebuilt ASAR size/offsets, modified bundle contents, and its integrity hash.
 
-The application frame was also inspected through runtime computed styles: the body used 50% alpha, the sidebar used one 20% overlay, and frame wrappers were clear. Light → dark → light transitions passed on the actual web view. The composer wrapper was reproduced in its masked state and verified transparent after the fix.
+On the previous 4.29.0 baseline, the application frame was inspected through runtime computed styles: the body used 50% alpha, the sidebar used one 20% overlay, and frame wrappers were clear. Light → dark → light transitions passed on the actual web view. The composer wrapper was reproduced in its masked state and verified transparent after the fix.
 
 Fresh login/reboot behavior and every secondary window have not been tested. A style check does not establish that every conversation layout renders correctly.
 
@@ -221,6 +229,7 @@ shell.css          Clear shell underneath the web view
 rollback.py        Restore recorded launcher files
 rollback.sh        Installed rollback entry point
 check-theme.py     Isolated theme/composer fixture
+check-window.py    Extracted native window/CSS hook smoke check
 check-install.py   Disposable-home installation and rollback checks
 ```
 

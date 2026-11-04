@@ -2,9 +2,9 @@ from pathlib import Path
 import json,struct,hashlib,shutil,re,subprocess,os
 base=Path(__file__).resolve().parent
 source=Path('/usr/lib/claude-desktop')
-app=Path.home()/'.local/share/claude-liquid-glass/4.29.0/app'
+app=Path.home()/'.local/share/claude-liquid-glass/4.16336.0/app'
 archive=source/'resources/app.asar'
-expected='bf7f4f8fa829a0f21f770127790f322713f3f1bf314745d111a65bda24771fbb'
+expected='63da475e9cfb43773ab2d9633869a72c9430dff180afc8cb1ff30d01ce5b1412'
 assert hashlib.sha256(archive.read_bytes()).hexdigest()==expected,'Untested Claude archive; inspect the new build before patching'
 for proc in Path('/proc').glob('[0-9]*'):
     try: executable=os.readlink(proc/'exe')
@@ -26,29 +26,29 @@ def read(name):
     with archive.open('rb') as f:
         f.seek(data_start+int(n['offset']));return f.read(n['size'])
 pkg=json.loads(read('package.json'))
-assert pkg['version']=='4.29.0','Untested Claude version; original installation remains unchanged'
-main_name='.vite/build/index.chunk-Sq9qOqtc.js'
+assert pkg['version']=='4.16336.0','Untested Claude version; original installation remains unchanged'
+main_name='.vite/build/index.chunk-TuGbd4ew.js'
 raw=read(main_name).decode()
-old='yo=new u.BrowserWindow(e),Hi(yo.webContents,Bi.MAIN_WINDOW)'
-new='yo=new u.BrowserWindow({...e,...process.platform==="linux"?{transparent:!0,backgroundColor:"#00000000"}:{}}),Hi(yo.webContents,Bi.MAIN_WINDOW)'
+old='V=new u.BrowserWindow(e),zi(V.webContents,Li.MAIN_WINDOW)'
+new='V=new u.BrowserWindow({...e,...process.platform==="linux"?{transparent:!0,backgroundColor:"#00000000"}:{}}),zi(V.webContents,Li.MAIN_WINDOW)'
 assert raw.count(old)==1,'Main window constructor changed'
 raw=raw.replace(old,new)
-old='yo?.setBackgroundColor(t),Sar({signedIn:e})'
-new='yo?.setBackgroundColor(process.platform==="linux"?"#00000000":t),Sar({signedIn:e})'
+old='V?.setBackgroundColor(t),S1n({signedIn:e})'
+new='V?.setBackgroundColor(process.platform==="linux"?"#00000000":t),S1n({signedIn:e})'
 assert raw.count(old)==1,'Theme background update changed'
 raw=raw.replace(old,new)
 css=(base/'glass.css').read_text()
 shell_css=(base/'shell.css').read_text()
 hook='function claudeLiquidSurface(w,kind){if(process.platform!=="linux")return;w.on("did-finish-load",()=>{w.insertCSS(kind==="shell"?'+json.dumps(shell_css)+':'+json.dumps(css)+',{cssOrigin:"user"}).catch(e=>console.error("[claude-liquid] CSS injection failed",e));});}'
-old='function jCe(e){return'
+old='function kwe(e){return'
 assert raw.count(old)==1
 raw=raw.replace(old,hook+old)
-old='Hi(yo.webContents,Bi.MAIN_WINDOW),pCe(yo)'
-new='Hi(yo.webContents,Bi.MAIN_WINDOW),claudeLiquidSurface(yo.webContents,"shell"),pCe(yo)'
+old='zi(V.webContents,Li.MAIN_WINDOW),fwe(V)'
+new='zi(V.webContents,Li.MAIN_WINDOW),claudeLiquidSurface(V.webContents,"shell"),fwe(V)'
 assert raw.count(old)==1
 raw=raw.replace(old,new)
-old='Hi(V.webContents,Bi.CLAUDE_AI_WEB),hCe=!1'
-new='Hi(V.webContents,Bi.CLAUDE_AI_WEB),claudeLiquidSurface(V.webContents,"view"),hCe=!1'
+old='zi(H.webContents,Li.CLAUDE_AI_WEB),mwe=!1'
+new='zi(H.webContents,Li.CLAUDE_AI_WEB),claudeLiquidSurface(H.webContents,"view"),mwe=!1'
 assert raw.count(old)==1
 raw=raw.replace(old,new)
 subprocess.run(['node','--check'],input=raw,text=True,check=True)

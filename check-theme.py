@@ -10,14 +10,15 @@ with tempfile.TemporaryDirectory(prefix='claude-glass-theme-') as directory:
     [data-mode=light] { color-scheme: light; }
     [data-mode=dark] { color-scheme: dark; }
     [data-cds-dock-masked] [data-cds-dock-group] { background: rgb(25,25,25); }
+    .dframe-content-inner::before { content: ""; background: rgb(25,25,25); }
     .rounded-composer { background: rgb(48,48,48); }
     </style><style>''' + css + '''</style>
     <div id="root"><div class="cds-root contents"><div class="root"><div class="grid w-full overflow-hidden bg-surface-1">
     <aside class="dframe-sidebar"><div data-testid="sidebar"><span>Foreground</span></div></aside>
-    <main class="dframe-content"><div class="tiles-shell"></div>
-    <section class="epitaxy-prompt" data-cds-dock-masked>
+    <main class="dframe-content"><div class="dframe-content-inner"><div class="tiles-shell"></div>
+    <section class="epitaxy-chat-panel"><div class="sticky bottom-0 bg-[var(--epitaxy-transcript-surface,var(--cds-surface-1))]" style="background:rgb(25,25,25)"><div class="group/approval-dock" style="background:rgb(25,25,25)"><section class="epitaxy-prompt" data-cds-dock-masked>
     <div data-cds-dock-group><div class="rounded-composer"><div contenteditable="true">Prompt</div></div></div>
-    <button style="background:rgb(100,110,120)">Control</button></section><video></video></main></div></div></div></div>
+    <button style="background:rgb(100,110,120)">Control</button></section></div></div></section></div><video></video></main></div></div></div></div>
     <script>
     const sidebar = document.querySelector('.dframe-sidebar');
     for (const theme of ['light', 'dark', 'light']) {
@@ -34,7 +35,10 @@ with tempfile.TemporaryDirectory(prefix='claude-glass-theme-') as directory:
           getComputedStyle(document.querySelector('.root > .grid')).backgroundColor !== 'rgba(0, 0, 0, 0)' ||
           getComputedStyle(document.querySelector('[data-testid=sidebar]')).backgroundColor !== 'rgba(0, 0, 0, 0)' ||
           getComputedStyle(document.querySelector('[data-cds-dock-group]')).backgroundColor !== 'rgba(0, 0, 0, 0)' ||
-          getComputedStyle(document.querySelector('.rounded-composer')).backgroundColor !== 'rgb(48, 48, 48)') {
+          getComputedStyle(document.querySelector('.rounded-composer')).backgroundColor !== 'rgb(48, 48, 48)' ||
+          getComputedStyle(document.querySelector('.sticky.bottom-0')).backgroundColor !== 'rgba(0, 0, 0, 0)' ||
+          getComputedStyle(document.querySelector('[class~="group/approval-dock"]')).backgroundColor !== 'rgba(0, 0, 0, 0)' ||
+          getComputedStyle(document.querySelector('.dframe-content-inner'),'::before').backgroundColor !== 'rgba(0, 0, 0, 0)') {
         throw new Error('Incorrect background or foreground opacity in ' + theme);
       }
     }

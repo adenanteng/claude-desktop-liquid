@@ -26,3 +26,9 @@ main.bg-surface-1, main.bg-bg-100 {
 .epitaxy-prompt [data-cds-dock-group] {
   background: transparent !important;
 }
+/* Existing conversations add a sticky transcript fill outside the input group. */
+.epitaxy-chat-panel .sticky.bottom-0[class*="--epitaxy-transcript-surface"],
+.epitaxy-chat-panel [class~="group/approval-dock"],
+.dframe-content-inner::before {
+  background: transparent !important;
+}
