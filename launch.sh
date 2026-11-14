@@ -11,9 +11,9 @@
 # (default ~/.config/claude-desktop-flags.conf), one or more per line,
 # with '#' starting a comment.
 set -euo pipefail
-runtime="$HOME/.local/share/claude-liquid-glass/4.16336.0/app/claude-desktop"
+runtime="$HOME/.local/share/claude-liquid-glass/5.11492.5/app/claude-desktop"
 stock_asar="/usr/lib/claude-desktop/resources/app.asar"
-expected="63da475e9cfb43773ab2d9633869a72c9430dff180afc8cb1ff30d01ce5b1412"
+expected="33a8a05f5704a7159711c7aa9ab99086ea2b04f17ac9e494fb1df54c19a142e6"
 if [[ ! -x "$runtime" || ! -f "$stock_asar" ]] ||
    [[ "$(sha256sum "$stock_asar" | cut -d ' ' -f 1)" != "$expected" ]]; then
   echo 'Claude changed since this glass patch was tested; opening the original app.' >&2

@@ -5,7 +5,7 @@
 **Background-only transparency for Claude Desktop on Linux.**
 
 [![Platform](https://img.shields.io/badge/platform-Linux-333333?style=flat-square)](#compatibility)
-[![Claude Desktop](https://img.shields.io/badge/Claude_Desktop-4.16336.0-D97757?style=flat-square)](#compatibility)
+[![Claude Desktop](https://img.shields.io/badge/Claude_Desktop-5.11492.5-D97757?style=flat-square)](#compatibility)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
 Theme-aware surfaces · Solid foregrounds · Guarded updates · Reversible installation
@@ -37,9 +37,9 @@ This is an independent visual customization. It is not an official Anthropic rel
 | Component | Inspected baseline |
 | --- | --- |
 | Distribution | Manjaro Linux |
-| Claude package | `claude-desktop 4.16336.0-1` |
-| Application version | `4.16336.0` |
-| Bundled Electron | `44.9.3` |
+| Claude package | `claude-desktop 5.11492.5-1` |
+| Application version | `5.11492.5` |
+| Bundled Electron | `45.2.1` |
 | Session | Hyprland on Wayland |
 | Optical renderer | Custom Hyprglass `0.11.0-optical-rim` |
 | System application | `/usr/lib/claude-desktop/` |
@@ -51,7 +51,7 @@ The package layout and exact archive fingerprint are part of the compatibility b
 The supported original `resources/app.asar` SHA-256 is:
 
 ```text
-63da475e9cfb43773ab2d9633869a72c9430dff180afc8cb1ff30d01ce5b1412
+33a8a05f5704a7159711c7aa9ab99086ea2b04f17ac9e494fb1df54c19a142e6
 ```
 
 ## Installation
@@ -126,8 +126,8 @@ Opaque application controls keep their normal styling. Making a parent surface t
 
 | Location | Purpose |
 | --- | --- |
-| `~/.local/share/claude-liquid-glass/4.16336.0/app/` | Patched application copy |
-| `~/.local/share/claude-liquid-glass/4.16336.0/build-info.json` | Original/patched archive fingerprints and modified bundle name |
+| `~/.local/share/claude-liquid-glass/5.11492.5/app/` | Patched application copy |
+| `~/.local/share/claude-liquid-glass/5.11492.5/build-info.json` | Original/patched archive fingerprints and modified bundle name |
 | `~/.local/share/claude-liquid-glass/rollback.py` | Installed rollback helper |
 | `~/.local/bin/claude-liquid-glass` | Guarded launcher |
 | `~/.local/bin/claude-liquid-glass-rollback` | Rollback command |
@@ -180,9 +180,9 @@ Rollback refuses to overwrite launchers edited after installation. Review those 
 
 The copied runtime and recovery backups remain on disk. Remove them manually only after rollback and after confirming that no process is using the copied application directory.
 
-## 2026-11-04 package update
+## 2026-11-15 package update
 
-The native patch locations and exact archive fingerprint were reviewed for this package build. JavaScript syntax, rebuilt ASAR integrity, theme fixtures, and a Node-based smoke check of the patched window/CSS hooks passed. The smoke check executes the extracted patched functions with stub window objects; it does not start the application or access account data. The 50% base and 20% sidebar balance is preserved. The existing-conversation composer backdrops were additionally fixed and verified in the running dark-mode conversation view; both themes are covered by the fixture.
+The native patch locations and exact archive fingerprint were reviewed for Claude 5.11492.5. The new web-view constructor keeps its navigation-focus rule, lifetime watcher, and enforced sandbox/context-isolation settings; the patch only adds the CSS loading hook. JavaScript syntax, rebuilt ASAR integrity, theme fixtures, and a Node-based smoke check of the patched window/CSS hooks passed. The smoke check executes the extracted patched functions with stub window objects; it does not start the application or access account data. The 50% base and 20% sidebar balance is preserved. The existing-conversation composer backdrop fixes from 4.16336.0 are retained and covered in both themes by the fixture; The patched Claude 5 runtime was started successfully on Wayland. Live visual validation of every view remains separate.
 
 After preparation, run `python3 check-window.py` to repeat the window/hook check. A live visual check of every logged-in view and a fresh login/reboot remain unverified for this package update.
 
