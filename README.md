@@ -20,6 +20,18 @@ The patch runs from a **user-local application copy**. It leaves the installed s
 
 Blur, refraction, and glass-edge lighting come from the compositor. The intended companion is **[hyprglass-liquid](https://github.com/adenanteng/hyprglass-liquid)**; this repository supplies the transparent application surfaces, not the compositor effects.
 
+## Maintainer and agent handoff
+
+Start with [AGENTS.md](AGENTS.md) when continuing this project without the original conversation. The complete English handoff covers:
+
+| Guide | Contents |
+| --- | --- |
+| [Architecture](docs/ARCHITECTURE.md) | Native shell/web-view split, material model, exact patch map, security/lifetime invariants, composer fixes |
+| [Maintainer runbook](docs/MAINTAINER.md) | Tool contracts, runtime paths, installation, package/CSS updates, tests, troubleshooting, rollback, evidence |
+| [ASAR and UI investigation](docs/ASAR-INSPECTION.md) | Recreate inspection tools, trace new bundles, diagnose painted layers, use and remove temporary metadata probes |
+
+The reference date is **2026-11-15**. Historical user confirmation, fixture results, a mapped window, and full live visual validation are separate evidence levels.
+
 ## Features
 
 - **Background-only material:** one 50% base surface and an additional 20% sidebar overlay, with no whole-window opacity reduction.
@@ -41,7 +53,7 @@ This is an independent visual customization. It is not an official Anthropic rel
 | Application version | `5.11492.5` |
 | Bundled Electron | `45.2.1` |
 | Session | Hyprland on Wayland |
-| Optical renderer | Custom Hyprglass `0.11.0-optical-rim` |
+| Optical renderer | Custom Hyprglass `1.1.1-optical-rim` |
 | System application | `/usr/lib/claude-desktop/` |
 | System launcher | `/usr/bin/claude-desktop` |
 | Desktop entry | `/usr/share/applications/com.anthropic.Claude.desktop` |
@@ -182,7 +194,7 @@ The copied runtime and recovery backups remain on disk. Remove them manually onl
 
 ## 2026-11-15 package update
 
-The native patch locations and exact archive fingerprint were reviewed for Claude 5.11492.5. The new web-view constructor keeps its navigation-focus rule, lifetime watcher, and enforced sandbox/context-isolation settings; the patch only adds the CSS loading hook. JavaScript syntax, rebuilt ASAR integrity, theme fixtures, and a Node-based smoke check of the patched window/CSS hooks passed. The smoke check executes the extracted patched functions with stub window objects; it does not start the application or access account data. The 50% base and 20% sidebar balance is preserved. The existing-conversation composer backdrop fixes from 4.16336.0 are retained and covered in both themes by the fixture; The patched Claude 5 runtime was started successfully on Wayland. Live visual validation of every view remains separate.
+The native patch locations and exact archive fingerprint were reviewed for Claude 5.11492.5. The new web-view constructor keeps its navigation-focus rule, lifetime watcher, and enforced sandbox/context-isolation settings; the patch only adds the CSS loading hook. JavaScript syntax, rebuilt ASAR integrity, theme fixtures, and a Node-based smoke check of the patched window/CSS hooks passed. The smoke check executes the extracted patched functions with stub window objects; it does not start the application or access account data. The 50% base and 20% sidebar balance is preserved. The existing-conversation composer backdrop fixes from 4.16336.0 are retained and covered in both themes by the fixture. The patched Claude 5 runtime was started successfully on Wayland. Live visual validation of every view remains separate.
 
 After preparation, run `python3 check-window.py` to repeat the window/hook check. A live visual check of every logged-in view and a fresh login/reboot remain unverified for this package update.
 
