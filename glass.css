@@ -15,7 +15,7 @@ main.bg-surface-1, main.bg-bg-100 {
 }
 /* Current desktop frame and tile canvas paint their own full-size fills. */
 .root > .grid.bg-surface-1,
-.dframe-content, .tiles-shell {
+.dframe-content, .tiles-shell, .tiles-shell > * {
   background: transparent !important;
 }
 .dframe-sidebar {

@@ -91,6 +91,7 @@ The native smoke test deliberately supplies unsafe input preferences, then check
 | `body` | One white/dark-gray 50% base |
 | `#root`, root-child wrappers, login/full-page wrappers | Clear structural background fills |
 | `.root > .grid.bg-surface-1`, `.dframe-content`, `.tiles-shell` | Clear desktop frame/tile canvas fills introduced by the current layout |
+| `.tiles-shell > *` | Clear the immediate panel surface inside the tile shell (including Files); preserve nested controls and content styling |
 | `#claude-sidebar`, sidebar test IDs | Extra 20% tint in applicable layouts |
 | `.dframe-sidebar` | Current desktop sidebar owns that tint |
 | `.dframe-sidebar [data-testid="sidebar"]` | Clear inner sidebar to avoid stacking the same tint twice |
@@ -129,6 +130,8 @@ That confirmation was on `4.16336.0`. The fix is retained/tested in the `5.11492
 The Code view exposed an additional opaque `.dframe-nav-scroll` inside the already translucent `.dframe-sidebar`. A metadata-only probe on the actual 5.11492.5 web view showed the scroll region at `rgb(31,31,31)` in dark mode, while the outer sidebar was already 20% and the body 50%. Clearing only `.dframe-sidebar .dframe-nav-scroll` removed the extra fill in the temporary live preview. This does not change the native hooks or the configured material alpha.
 
 The theme fixture now gives that inner region an explicit opaque fill, asserts it becomes transparent through light → dark → light, and checks that a selected row and foreground retain their own paint/opacity. Before the CSS fix, this regression fixture failed. Do not replace it with a fixture whose inner region is transparent by default.
+
+The same investigation captured the right-hand Files panel: its tree/body wrappers were transparent, but the immediate panel surface inside `.tiles-shell` still painted `rgb(25,25,25)`. Clear that immediate surface, not every descendant. The fixture reproduces an opaque child panel and checks its transparent background, solid file text, and retained action-button fill. This second reproduction also failed before its CSS override. The user confirmed the left sidebar fix; that confirmation does not cover the subsequent right-panel change.
 
 ## 7. Build and launcher lifecycle
 
