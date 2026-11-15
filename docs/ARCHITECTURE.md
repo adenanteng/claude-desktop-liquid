@@ -91,7 +91,8 @@ The native smoke test deliberately supplies unsafe input preferences, then check
 | `body` | One white/dark-gray 50% base |
 | `#root`, root-child wrappers, login/full-page wrappers | Clear structural background fills |
 | `.root > .grid.bg-surface-1`, `.dframe-content`, `.tiles-shell` | Clear desktop frame/tile canvas fills introduced by the current layout |
-| `.tiles-shell > *` | Clear the immediate panel surface inside the tile shell (including Files); preserve nested controls and content styling |
+| `.tiles-shell [data-cds="Panel"]` | Clear actual Files/panel surfaces through intervening layout wrappers; preserve nested control/content fills |
+| `.tiles-shell .cds-pane-ground` | Clear the independently painted right-hand session rail surface |
 | `#claude-sidebar`, sidebar test IDs | Extra 20% tint in applicable layouts |
 | `.dframe-sidebar` | Current desktop sidebar owns that tint |
 | `.dframe-sidebar [data-testid="sidebar"]` | Clear inner sidebar to avoid stacking the same tint twice |
@@ -131,7 +132,9 @@ The Code view exposed an additional opaque `.dframe-nav-scroll` inside the alrea
 
 The theme fixture now gives that inner region an explicit opaque fill, asserts it becomes transparent through light → dark → light, and checks that a selected row and foreground retain their own paint/opacity. Before the CSS fix, this regression fixture failed. Do not replace it with a fixture whose inner region is transparent by default.
 
-The same investigation captured the right-hand Files panel: its tree/body wrappers were transparent, but the immediate panel surface inside `.tiles-shell` still painted `rgb(25,25,25)`. Clear that immediate surface, not every descendant. The fixture reproduces an opaque child panel and checks its transparent background, solid file text, and retained action-button fill. This second reproduction also failed before its CSS override. The user confirmed the left sidebar fix; that confirmation does not cover the subsequent right-panel change.
+The first right-panel attempt used `.tiles-shell > *` and a fixture with a direct child panel. It passed that fixture but did not fix the real app. Follow-up inspection retained explicit parent references and structural attributes: the opaque `[data-cds="Panel"]` sat beneath two neutral layout wrappers. A separate right-hand session rail painted another opaque surface on `.cds-pane-ground`. Both were descendants of `.tiles-shell`, not its immediate painted children.
+
+The final selectors target those two actual surface owners and remove the ineffective direct-child rule. The revised fixture nests the panel behind wrappers, covers the separate rail, and verifies solid text/buttons plus an unaffected panel outside the tile shell. It failed against the previous CSS and passed after the correction in light → dark → light. Metadata showed the actual rail background become transparent, and the user confirmed the live preview, including the requested right-panel check. Do not infer parent/child relationships from adjacent entries in a deduplicated hit-test list.
 
 ## 7. Build and launcher lifecycle
 

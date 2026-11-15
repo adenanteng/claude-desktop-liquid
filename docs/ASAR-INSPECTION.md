@@ -171,6 +171,12 @@ Save as `$LIQUID_TRIAL_ROOT/evaluate.js`:
               mask: category(item.maskImage)};
     };
     records.push({reason, tag: element.tagName,
+      panelKind: element.getAttribute("data-cds"),
+      parentTag: element.parentElement?.tagName,
+      parentPanelKind: element.parentElement?.getAttribute("data-cds"),
+      parentClasses: typeof element.parentElement?.className === "string"
+        ? element.parentElement.className.slice(0, 240) : "",
+      directTileChild: element.matches(".tiles-shell > *"),
       classes: typeof element.className === "string"
         ? element.className.slice(0, 240) : "",
       bounds: [rect.x, rect.y, rect.width, rect.height].map(Math.round),
@@ -197,6 +203,8 @@ Save as `$LIQUID_TRIAL_ROOT/evaluate.js`:
 ```
 
 This point-based probe is intentionally bounded. Adjust the point to the problematic region, and narrow the traversal for a very large document. It does not enumerate another embedded renderer automatically. Never substitute a full `outerHTML`, `textContent`, conversation export, or profile dump.
+
+A deduplicated list of hit elements/ancestors does not preserve a reliable parent chain by adjacency. For nested-panel issues, retain explicit parent references and inspect structural attributes such as `data-cds`. The right-panel regression involved two neutral wrappers before the painted Panel; a direct-child selector and oversimplified fixture missed it.
 
 ## 5. Optional temporary native probe
 

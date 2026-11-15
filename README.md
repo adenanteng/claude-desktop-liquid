@@ -38,7 +38,7 @@ The reference date is **2026-11-15**. Historical user confirmation, fixture resu
 - **Theme-aware colors:** light → dark → light transitions follow the application's theme attributes.
 - **Two-layer integration:** separate styles for the native window's local shell and the embedded Claude web view avoid stacking two translucent base fills.
 - **Sidebar scroll surface:** the navigation list's own solid background is cleared while its sidebar tint and selected-row fills remain intact.
-- **Tile panel surface:** the Files panel's root background is cleared without recursively removing control or content fills.
+- **Nested panel surfaces:** Files panels and right-hand session rails lose their structural background fills while controls and content retain their styling.
 - **Composer fix:** the outer prompt wrapper remains transparent when Claude enables dock/masked mode; the rounded input field keeps its original fill.
 - **Original application identity:** desktop integration retains Claude's icon, MIME associations, and New Chat / New Code actions.
 - **Version guard:** a changed original ASAR fingerprint routes launches back to the installed package.
@@ -210,7 +210,7 @@ bash -n launch.sh
 bash -n rollback.sh
 ```
 
-- **Theme check:** uses `/opt/google/chrome/chrome` with a temporary profile. Tests both themes, base/sidebar alpha, the sidebar's independently painted scroll surface and solid selected row, transparent frame/tile panel surfaces, solid controls/media, masked composer wrappers, and existing-conversation sticky/approval backdrops with the rounded input fill retained.
+- **Theme check:** uses `/opt/google/chrome/chrome` with a temporary profile. Tests both themes, base/sidebar alpha, the sidebar's independently painted scroll surface and solid selected row, deeply wrapped Files panels and session rails, retained fills outside tile panels, solid controls/media, masked composer wrappers, and existing-conversation sticky/approval backdrops with the rounded input fill retained.
 - **Window check:** executes the extracted patched constructor/loading functions with stub Electron objects and verifies native transparency plus shell/view CSS registration.
 - **Installer check:** requires the supported installed package and runs against a disposable home. Tests backup/restore, desktop actions, duplicate-install protection, and refusal to overwrite modified launchers.
 - **Preparation checks:** validate exact patch matches, JavaScript syntax, rebuilt ASAR size/offsets, modified bundle contents, and its integrity hash.

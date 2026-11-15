@@ -10,14 +10,17 @@ with tempfile.TemporaryDirectory(prefix='claude-glass-theme-') as directory:
     [data-mode=light] { color-scheme: light; }
     [data-mode=dark] { color-scheme: dark; }
     .dframe-nav-scroll { background: light-dark(rgb(250,250,250), rgb(31,31,31)); }
-    .tile-panel { background: light-dark(rgb(250,250,250), rgb(25,25,25)); }
+    .bg-surface-2 { background: light-dark(rgb(255,255,255), rgb(25,25,25)); }
     [data-cds-dock-masked] [data-cds-dock-group] { background: rgb(25,25,25); }
     .dframe-content-inner::before { content: ""; background: rgb(25,25,25); }
     .rounded-composer { background: rgb(48,48,48); }
     </style><style>''' + css + '''</style>
     <div id="root"><div class="cds-root contents"><div class="root"><div class="grid w-full overflow-hidden bg-surface-1">
     <aside class="dframe-sidebar"><div class="dframe-nav-scroll"><div data-testid="sidebar"><div class="sidebar-selected-row" style="background:rgb(48,48,48)"><span>Foreground</span></div></div></div></aside>
-    <main class="dframe-content"><div class="dframe-content-inner"><div class="tiles-shell"><div class="tile-panel"><span>File list</span><button id="file-panel-action" style="background:rgb(80,90,100)">Action</button></div></div>
+    <main class="dframe-content"><div class="dframe-content-inner"><div class="tiles-shell"><div><div>
+    <div data-cds="Panel" role="region" class="bg-surface-2"><span>File list</span><button id="file-panel-action" style="background:rgb(80,90,100)">Action</button></div>
+    </div></div><div><div class="cds-pane-ground bg-surface-2"><span>Session rail</span><button id="rail-action" style="background:rgb(90,100,110)">Action</button></div></div></div>
+    <div data-cds="Panel" id="outside-tile-panel" class="bg-surface-2">Standalone panel</div>
     <section class="epitaxy-chat-panel"><div class="sticky bottom-0 bg-[var(--epitaxy-transcript-surface,var(--cds-surface-1))]" style="background:rgb(25,25,25)"><div class="group/approval-dock" style="background:rgb(25,25,25)"><section class="epitaxy-prompt" data-cds-dock-masked>
     <div data-cds-dock-group><div class="rounded-composer"><div contenteditable="true">Prompt</div></div></div>
     <button style="background:rgb(100,110,120)">Control</button></section></div></div></section></div><video></video></main></div></div></div></div>
@@ -27,6 +30,7 @@ with tempfile.TemporaryDirectory(prefix='claude-glass-theme-') as directory:
       document.documentElement.dataset.mode = theme;
       const expectedBody = theme === 'light' ? 'rgba(255, 255, 255, 0.5)' : 'rgba(36, 36, 36, 0.5)';
       const expectedSidebar = theme === 'light' ? 'rgba(245, 245, 245, 0.2)' : 'rgba(30, 30, 30, 0.2)';
+      const expectedOpaquePanel = theme === 'light' ? 'rgb(255, 255, 255)' : 'rgb(25, 25, 25)';
       if (getComputedStyle(document.body).backgroundColor !== expectedBody ||
           getComputedStyle(sidebar).backgroundColor !== expectedSidebar ||
           getComputedStyle(document.querySelector('.dframe-nav-scroll')).backgroundColor !== 'rgba(0, 0, 0, 0)' ||
@@ -35,8 +39,12 @@ with tempfile.TemporaryDirectory(prefix='claude-glass-theme-') as directory:
           getComputedStyle(sidebar.firstElementChild).opacity !== '1' ||
           getComputedStyle(document.querySelector('main')).backgroundColor !== 'rgba(0, 0, 0, 0)' ||
           getComputedStyle(document.querySelector('.epitaxy-prompt button')).backgroundColor !== 'rgb(100, 110, 120)' ||
-          getComputedStyle(document.querySelector('.tile-panel')).backgroundColor !== 'rgba(0, 0, 0, 0)' ||
-          getComputedStyle(document.querySelector('.tile-panel span')).opacity !== '1' ||
+          getComputedStyle(document.querySelector('.tiles-shell [data-cds="Panel"]')).backgroundColor !== 'rgba(0, 0, 0, 0)' ||
+          getComputedStyle(document.querySelector('.tiles-shell [data-cds="Panel"] span')).opacity !== '1' ||
+          getComputedStyle(document.querySelector('.cds-pane-ground')).backgroundColor !== 'rgba(0, 0, 0, 0)' ||
+          getComputedStyle(document.querySelector('.cds-pane-ground span')).opacity !== '1' ||
+          getComputedStyle(document.querySelector('#rail-action')).backgroundColor !== 'rgb(90, 100, 110)' ||
+          getComputedStyle(document.querySelector('#outside-tile-panel')).backgroundColor !== expectedOpaquePanel ||
           getComputedStyle(document.querySelector('#file-panel-action')).backgroundColor !== 'rgb(80, 90, 100)' ||
           getComputedStyle(document.querySelector('video')).opacity !== '1' ||
           getComputedStyle(document.querySelector('.tiles-shell')).backgroundColor !== 'rgba(0, 0, 0, 0)' ||

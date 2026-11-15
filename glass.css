@@ -15,9 +15,12 @@ main.bg-surface-1, main.bg-bg-100 {
 }
 /* Current desktop frame and tile canvas paint their own full-size fills. */
 .root > .grid.bg-surface-1,
-.dframe-content, .tiles-shell, .tiles-shell > * {
+.dframe-content, .tiles-shell {
   background: transparent !important;
 }
+/* Panel and session-rail surfaces sit below neutral layout wrappers. */
+.tiles-shell [data-cds="Panel"],
+.tiles-shell .cds-pane-ground { background: transparent !important; }
 .dframe-sidebar {
   background-color: light-dark(rgba(245,245,245,.20), rgba(30,30,30,.20)) !important;
 }
