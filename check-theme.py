@@ -9,12 +9,13 @@ with tempfile.TemporaryDirectory(prefix='claude-glass-theme-') as directory:
     page.write_text('''<!doctype html><style>
     [data-mode=light] { color-scheme: light; }
     [data-mode=dark] { color-scheme: dark; }
+    .dframe-nav-scroll { background: light-dark(rgb(250,250,250), rgb(31,31,31)); }
     [data-cds-dock-masked] [data-cds-dock-group] { background: rgb(25,25,25); }
     .dframe-content-inner::before { content: ""; background: rgb(25,25,25); }
     .rounded-composer { background: rgb(48,48,48); }
     </style><style>''' + css + '''</style>
     <div id="root"><div class="cds-root contents"><div class="root"><div class="grid w-full overflow-hidden bg-surface-1">
-    <aside class="dframe-sidebar"><div data-testid="sidebar"><span>Foreground</span></div></aside>
+    <aside class="dframe-sidebar"><div class="dframe-nav-scroll"><div data-testid="sidebar"><div class="sidebar-selected-row" style="background:rgb(48,48,48)"><span>Foreground</span></div></div></div></aside>
     <main class="dframe-content"><div class="dframe-content-inner"><div class="tiles-shell"></div>
     <section class="epitaxy-chat-panel"><div class="sticky bottom-0 bg-[var(--epitaxy-transcript-surface,var(--cds-surface-1))]" style="background:rgb(25,25,25)"><div class="group/approval-dock" style="background:rgb(25,25,25)"><section class="epitaxy-prompt" data-cds-dock-masked>
     <div data-cds-dock-group><div class="rounded-composer"><div contenteditable="true">Prompt</div></div></div>
@@ -27,6 +28,9 @@ with tempfile.TemporaryDirectory(prefix='claude-glass-theme-') as directory:
       const expectedSidebar = theme === 'light' ? 'rgba(245, 245, 245, 0.2)' : 'rgba(30, 30, 30, 0.2)';
       if (getComputedStyle(document.body).backgroundColor !== expectedBody ||
           getComputedStyle(sidebar).backgroundColor !== expectedSidebar ||
+          getComputedStyle(document.querySelector('.dframe-nav-scroll')).backgroundColor !== 'rgba(0, 0, 0, 0)' ||
+          getComputedStyle(document.querySelector('.sidebar-selected-row')).backgroundColor !== 'rgb(48, 48, 48)' ||
+          getComputedStyle(document.querySelector('.sidebar-selected-row span')).opacity !== '1' ||
           getComputedStyle(sidebar.firstElementChild).opacity !== '1' ||
           getComputedStyle(document.querySelector('main')).backgroundColor !== 'rgba(0, 0, 0, 0)' ||
           getComputedStyle(document.querySelector('button')).backgroundColor !== 'rgb(100, 110, 120)' ||

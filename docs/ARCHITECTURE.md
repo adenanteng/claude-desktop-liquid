@@ -94,6 +94,7 @@ The native smoke test deliberately supplies unsafe input preferences, then check
 | `#claude-sidebar`, sidebar test IDs | Extra 20% tint in applicable layouts |
 | `.dframe-sidebar` | Current desktop sidebar owns that tint |
 | `.dframe-sidebar [data-testid="sidebar"]` | Clear inner sidebar to avoid stacking the same tint twice |
+| `.dframe-sidebar .dframe-nav-scroll` | Clear the independently painted navigation scrolling region; retain the outer sidebar tint and row fills |
 | `.epitaxy-prompt [data-cds-dock-group]` | Clear outer masked/docked composer backplate |
 | Old-chat sticky transcript and approval wrappers | Clear fills outside the rounded input |
 | `.dframe-content-inner::before` | Clear pseudo-element backplate |
@@ -122,6 +123,12 @@ The retained selectors are:
 On November 4 the user opened an affected old chat, a metadata-only diagnostic found those layers, and a temporary live CSS change removed the rectangle. The permanent CSS was rebuilt without the diagnostic probe; the user confirmed the result. The theme fixture includes both outer backgrounds and the opaque rounded input to prevent clearing too much.
 
 That confirmation was on `4.16336.0`. The fix is retained/tested in the `5.11492.5` fixture; the latter is not a new visual sign-off of every old-chat layout.
+
+### Sidebar scrolling-region regression (2026-11-15)
+
+The Code view exposed an additional opaque `.dframe-nav-scroll` inside the already translucent `.dframe-sidebar`. A metadata-only probe on the actual 5.11492.5 web view showed the scroll region at `rgb(31,31,31)` in dark mode, while the outer sidebar was already 20% and the body 50%. Clearing only `.dframe-sidebar .dframe-nav-scroll` removed the extra fill in the temporary live preview. This does not change the native hooks or the configured material alpha.
+
+The theme fixture now gives that inner region an explicit opaque fill, asserts it becomes transparent through light → dark → light, and checks that a selected row and foreground retain their own paint/opacity. Before the CSS fix, this regression fixture failed. Do not replace it with a fixture whose inner region is transparent by default.
 
 ## 7. Build and launcher lifecycle
 

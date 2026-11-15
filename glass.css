@@ -21,7 +21,8 @@ main.bg-surface-1, main.bg-bg-100 {
 .dframe-sidebar {
   background-color: light-dark(rgba(245,245,245,.20), rgba(30,30,30,.20)) !important;
 }
-.dframe-sidebar [data-testid="sidebar"] { background: transparent !important; }
+.dframe-sidebar [data-testid="sidebar"],
+.dframe-sidebar .dframe-nav-scroll { background: transparent !important; }
 /* Dock masking enables bg-page around the composer; retain the rounded input fill. */
 .epitaxy-prompt [data-cds-dock-group] {
   background: transparent !important;
