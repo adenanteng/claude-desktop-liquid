@@ -26,6 +26,14 @@ main.bg-surface-1, main.bg-bg-100 {
 }
 .dframe-sidebar [data-testid="sidebar"],
 .dframe-sidebar .dframe-nav-scroll { background: transparent !important; }
+/* The current chat page paints its own full-height transcript surface. */
+.epitaxy-chat-panel,
+.epitaxy-chat-panel-body { background: transparent !important; }
+/* Normal chats use a separately painted transcript scroller and its backdrop. */
+.epitaxy-chat-panel-body [class*="overflow-y-auto"][class*="contain:strict"],
+.epitaxy-chat-panel-body .flex.min-h-full.flex-col::before {
+  background: transparent !important;
+}
 /* Dock masking enables bg-page around the composer; retain the rounded input fill. */
 .epitaxy-prompt [data-cds-dock-group] {
   background: transparent !important;
