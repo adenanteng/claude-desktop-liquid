@@ -96,6 +96,8 @@ The native smoke test deliberately supplies unsafe input preferences, then check
 | `.dframe-sidebar` | Current desktop sidebar owns that tint |
 | `.dframe-sidebar [data-testid="sidebar"]` | Clear inner sidebar to avoid stacking the same tint twice |
 | `.dframe-sidebar .dframe-nav-scroll` | Clear the independently painted navigation scrolling region; retain the outer sidebar tint and row fills |
+| `.tiles-shell .epitaxy-own-scroll-layer` and its `> .min-h-full::before` | 6.x scrollers repaint the tile ground (`background: var(--tile-shell-ground) local`) and add a 2rem ground strip beside the transcript | Clear both fills; leave cards and bubbles |
+| `[data-session-rail-flat].cds-pane-ground`, and its `[data-rail-card]` / `[data-rail-section]` | The docked "Environment" rail is an absolutely positioned `.cds-pane-ground.bg-surface-2` outside `.tiles-shell` | Clear the rail, card and section fills; keep their rows and controls |
 | `.epitaxy-prompt [data-cds-dock-group]` | Clear outer masked/docked composer backplate |
 | Old-chat sticky transcript and approval wrappers | Clear fills outside the rounded input |
 | `.dframe-content-inner::before` | Clear pseudo-element backplate |
@@ -175,3 +177,8 @@ Temporary probe methods and their removal criteria are documented in [ASAR-INSPE
 Historical supported versions: `4.29.0`, `4.16336.0`, `5.11492.5`, then `6.28899.6`. Their minified symbols and archive fingerprints differ. The November 15 update retained the new constructor's security/focus/lifetime semantics, passed archive/native/theme/installer checks, and launched the patched runtime as a mapped Wayland window. Complete live theme/view coverage and reboot validation remained unverified.
 
 The next maintainer should preserve this split of native shell and view, inspect each newly painted structural layer, adapt exact anchors for every changed package, and report the actual evidence tier. A successful Node stub or CSS fixture does not prove that a logged-in existing conversation was visually inspected.
+
+### 6.28899.6 opaque rail and transcript strip (2026-11-26)
+
+After the 6.x port the user reported an opaque right-hand panel and a dark vertical strip beside the chat. The cause was derived statically from the bundled frontend (`resources/ion-dist.asar`) because the application hosting the maintenance session could not be rebuilt or probed: the docked session rail is a separate `.cds-pane-ground.bg-surface-2[data-session-rail-flat]` (not under `.tiles-shell`), and `.epitaxy-own-scroll-layer` plus a `::before` strip repaint `--tile-shell-ground`. The theme fixture reproduces both and failed on the previous CSS. A local, uncommitted comparison against the real frontend stylesheets with a hand-built DOM reproduced the opaque scroller/strip and the engine-glass rail fills and showed them cleared with the new rules. No live metadata probe was taken, so the exact live element is inferred, not observed.
+

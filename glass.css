@@ -44,3 +44,17 @@ main.bg-surface-1, main.bg-bg-100 {
 .dframe-content-inner::before {
   background: transparent !important;
 }
+/* Claude 6.x tiles: each transcript/panel scroller repaints the tile ground, and its content
+   column adds a 2rem ground strip beside the scrollbar edge. Clear both fills only. */
+.tiles-shell .epitaxy-own-scroll-layer,
+.tiles-shell .epitaxy-own-scroll-layer[data-autoscroll-container] > .min-h-full::before {
+  background: transparent !important;
+}
+/* Session rail ("Environment" panel): an absolutely positioned `.cds-pane-ground.bg-surface-2`
+   that sits beside, not inside, the tile shell; clear it and its cards, keep their content. */
+[data-session-rail-flat].cds-pane-ground,
+[data-session-rail-flat] [data-rail-card],
+[data-session-rail-flat] [data-rail-section],
+.dframe-root .cds-pane-ground {
+  background: transparent !important;
+}
