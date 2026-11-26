@@ -5,7 +5,7 @@
 **Background-only transparency for Claude Desktop on Linux.**
 
 [![Platform](https://img.shields.io/badge/platform-Linux-333333?style=flat-square)](#compatibility)
-[![Claude Desktop](https://img.shields.io/badge/Claude_Desktop-5.11492.5-D97757?style=flat-square)](#compatibility)
+[![Claude Desktop](https://img.shields.io/badge/Claude_Desktop-6.28899.6-D97757?style=flat-square)](#compatibility)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
 Theme-aware surfaces · Solid foregrounds · Guarded updates · Reversible installation
@@ -51,9 +51,9 @@ This is an independent visual customization. It is not an official Anthropic rel
 | Component | Inspected baseline |
 | --- | --- |
 | Distribution | Manjaro Linux |
-| Claude package | `claude-desktop 5.11492.5-1` |
-| Application version | `5.11492.5` |
-| Bundled Electron | `45.2.1` |
+| Claude package | `claude-desktop 6.28899.6-1` |
+| Application version | `6.28899.6` |
+| Bundled Electron | `45.3.3` |
 | Session | Hyprland on Wayland |
 | Optical renderer | Custom Hyprglass `1.1.1-optical-rim` |
 | System application | `/usr/lib/claude-desktop/` |
@@ -65,7 +65,7 @@ The package layout and exact archive fingerprint are part of the compatibility b
 The supported original `resources/app.asar` SHA-256 is:
 
 ```text
-33a8a05f5704a7159711c7aa9ab99086ea2b04f17ac9e494fb1df54c19a142e6
+525099554f001cc05de38c9c7a22e57a76a4f2a20ac6f3aedef0bb6a7392d12b
 ```
 
 ## Installation
@@ -140,8 +140,8 @@ Opaque application controls keep their normal styling. Making a parent surface t
 
 | Location | Purpose |
 | --- | --- |
-| `~/.local/share/claude-liquid-glass/5.11492.5/app/` | Patched application copy |
-| `~/.local/share/claude-liquid-glass/5.11492.5/build-info.json` | Original/patched archive fingerprints and modified bundle name |
+| `~/.local/share/claude-liquid-glass/6.28899.6/app/` | Patched application copy |
+| `~/.local/share/claude-liquid-glass/6.28899.6/build-info.json` | Original/patched archive fingerprints and modified bundle name |
 | `~/.local/share/claude-liquid-glass/rollback.py` | Installed rollback helper |
 | `~/.local/bin/claude-liquid-glass` | Guarded launcher |
 | `~/.local/bin/claude-liquid-glass-rollback` | Rollback command |
@@ -194,7 +194,11 @@ Rollback refuses to overwrite launchers edited after installation. Review those 
 
 The copied runtime and recovery backups remain on disk. Remove them manually only after rollback and after confirming that no process is using the copied application directory.
 
-## 2026-11-15 package update
+## 2026-11-26 package update (6.28899.6)
+
+Claude Desktop moved to 6.28899.6 (Electron 45.3.3). The main-process code was reorganized: the main window is now created inline at launch and passed to a small registration function, so all four native anchors were re-derived (main window options, theme background update, shell registration, web-view registration) and the patched chunk is now `index.chunk-DqepnCaA.js`. The web-view constructor still forces sandbox and context isolation on, Node integration off, keeps the focus rule and lifetime watcher; the patch only adds CSS injection. The shell page (`#root`, `#boot-placeholder-sidebar`) still matches `shell.css`; a new boot ground pseudo-element inherits the cleared body background. `prepare.py`, `check-window.py` (which now also executes the extracted window constructor and theme-update expressions), launcher, installer, and installer fixture passed. The patched runtime was prepared and the launcher re-recorded, but it has not been started yet, so a live view of the 6.x web UI is unverified. The 6.x web DOM may differ from 5.x; check sidebar, panels, and composer visually and add narrow CSS fixes if needed.
+
+## 2026-11-15 package update (5.11492.5, historical)
 
 The native patch locations and exact archive fingerprint were reviewed for Claude 5.11492.5. The new web-view constructor keeps its navigation-focus rule, lifetime watcher, and enforced sandbox/context-isolation settings; the patch only adds the CSS loading hook. JavaScript syntax, rebuilt ASAR integrity, theme fixtures, and a Node-based smoke check of the patched window/CSS hooks passed. The smoke check executes the extracted patched functions with stub window objects; it does not start the application or access account data. The 50% base and 20% sidebar balance is preserved. The existing-conversation composer backdrop fixes from 4.16336.0 are retained and covered in both themes by the fixture. The patched Claude 5 runtime was started successfully on Wayland. Live visual validation of every view remains separate.
 

@@ -1,6 +1,6 @@
 # Architecture and visual contract
 
-Read [MAINTAINER.md](MAINTAINER.md) for operating procedures and [ASAR-INSPECTION.md](ASAR-INSPECTION.md) for inspection tools. The native symbol map below describes **Claude 5.11492.5**, not stable public APIs.
+Read [MAINTAINER.md](MAINTAINER.md) for operating procedures and [ASAR-INSPECTION.md](ASAR-INSPECTION.md) for inspection tools. The native symbol map below describes **Claude 6.28899.6**, not stable public APIs.
 
 ## 1. Purpose and ownership
 
@@ -49,29 +49,28 @@ Claude's native window hosts a local shell and an embedded `WebContentsView`. St
 
 This deliberate split must survive future frame/web-view changes. Do not merge the styles into one universal base applied to both renderers.
 
-## 4. Native patch map for 5.11492.5
+## 4. Native patch map for 6.28899.6
 
 System archive: `/usr/lib/claude-desktop/resources/app.asar`.
 
 The main entry is `.vite/build/index.pre.js`, which loads the app's index/chunk chain. The inspected patched chunk is:
 
 ```text
-.vite/build/index.chunk-DOKiptke.js
+.vite/build/index.chunk-DqepnCaA.js
 ```
 
 | Current anchor | Existing behavior | Integration change |
 | --- | --- | --- |
-| `Co=new u.BrowserWindow(e),Ni(Co.webContents,Mi.MAIN_WINDOW)` | Create/register main native window | Spread original options; Linux overrides only `transparent` and clear `backgroundColor` |
-| `Co?.setBackgroundColor(t),fcr({signedIn:e})` | Refresh native background during theme/account state update | Use `#00000000` on Linux; retain original `t` elsewhere and the following state update |
-| `function rDe(e){return` | Main-window construction function | Define `claudeLiquidSurface(w,kind)` immediately before it |
-| `Ni(Co.webContents,Mi.MAIN_WINDOW),BEe(Co)` | Register shell and continue original setup | Register shell CSS listener between those operations |
-| `Ni(r,Mi.CLAUDE_AI_WEB,{persistWhile:e.persistWhile,keepRotatingWhile:e.keepRotatingWhile}),e.watch(r)` | Register embedded web contents and lifetime watcher | Register view CSS listener between registration and watcher |
+| `(e=>oDe(new u.BrowserWindow(e)))` | Create the main native window from the assembled options and register it | Spread original options; Linux overrides only `transparent` and clear `backgroundColor` |
+| `ao?.setBackgroundColor(t),t1i({signedIn:e})` | Refresh native background during theme/account state update | Use `#00000000` on Linux; retain original `t` elsewhere and the following state update |
+| `function oDe(e){return ao=e,Er(ao.webContents,Tr.MAIN_WINDOW),BEe(ao),ao}` | Store/register the main window and continue original setup | Define `claudeLiquidSurface(w,kind)` before it and register the shell CSS listener between registration and `BEe` |
+| `Er(r,Tr.CLAUDE_AI_WEB,{persistWhile:e.persistWhile,keepRotatingWhile:e.keepRotatingWhile}),e.watch(r)` | Register embedded web contents and lifetime watcher | Register view CSS listener between registration and watcher |
 
 `claudeLiquidSurface` returns immediately outside Linux. On each `did-finish-load` it calls `insertCSS` with user-origin CSS, selecting `shell.css` for `kind === "shell"` and `glass.css` for the view. Rejected injection is logged. It contains no DOM probe, debugger, or network request.
 
-Current symbols: `u` is the Electron alias, `Co` the main BrowserWindow, `V` the WebContentsView, `r` its web contents, `Ni` the original registration function, `Mi` registration identities, and `BEe` original follow-up window setup. These names change across builds.
+Current symbols: `u` is the Electron alias, `ao` the main BrowserWindow, `B` the WebContentsView, `r` its web contents, `Er` the original registration function, `Tr` registration identities, and `BEe` original follow-up window setup. These names change across builds.
 
-The embedded view constructor currently has signature `iDe(e,{ownFocusRule:t,webPreferences:n})`. The existing app spreads preferences and then enforces:
+The embedded view constructor currently has signature `sDe(e,{ownFocusRule:t,webPreferences:n})`. The existing app spreads preferences and then enforces:
 
 - `sandbox: true`;
 - `contextIsolation: true`;
@@ -173,6 +172,6 @@ Temporary probe methods and their removal criteria are documented in [ASAR-INSPE
 
 ## 9. Evidence and continuation priorities
 
-Historical supported versions: `4.29.0`, `4.16336.0`, then `5.11492.5`. Their minified symbols and archive fingerprints differ. The November 15 update retained the new constructor's security/focus/lifetime semantics, passed archive/native/theme/installer checks, and launched the patched runtime as a mapped Wayland window. Complete live theme/view coverage and reboot validation remained unverified.
+Historical supported versions: `4.29.0`, `4.16336.0`, `5.11492.5`, then `6.28899.6`. Their minified symbols and archive fingerprints differ. The November 15 update retained the new constructor's security/focus/lifetime semantics, passed archive/native/theme/installer checks, and launched the patched runtime as a mapped Wayland window. Complete live theme/view coverage and reboot validation remained unverified.
 
 The next maintainer should preserve this split of native shell and view, inspect each newly painted structural layer, adapt exact anchors for every changed package, and report the actual evidence tier. A successful Node stub or CSS fixture does not prove that a logged-in existing conversation was visually inspected.

@@ -13,10 +13,10 @@ with tempfile.TemporaryDirectory(prefix='claude-glass-install-') as directory:
     home = Path(directory)
     env = dict(os.environ, HOME=directory)
     data = home / '.local/share/claude-liquid-glass'
-    version = data / '5.11492.5'
+    version = data / '6.28899.6'
     version.mkdir(parents=True)
     (version / 'build-info.json').write_text(json.dumps({
-        'version': '5.11492.5', 'original_asar_sha256': hashlib.sha256(archive.read_bytes()).hexdigest()}))
+        'version': '6.28899.6', 'original_asar_sha256': hashlib.sha256(archive.read_bytes()).hexdigest()}))
     desktop = home / '.local/share/applications/com.anthropic.Claude.desktop'
     desktop.parent.mkdir(parents=True)
     desktop.write_text('original desktop entry\n')

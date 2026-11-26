@@ -1,6 +1,6 @@
 # Maintainer handoff: Claude Desktop Liquid
 
-**Reference date: 2026-11-15.** This is a continuation guide for a maintainer or agent without the original chat. It documents the inspected implementation, not universal compatibility with future packages.
+**Reference date: 2026-11-26.** This is a continuation guide for a maintainer or agent without the original chat. It documents the inspected implementation, not universal compatibility with future packages.
 
 ## 1. Baseline and repository boundaries
 
@@ -9,18 +9,18 @@
 | Public repository | `https://github.com/adenanteng/claude-desktop-liquid.git` |
 | Branch | `main` |
 | Pre-handoff maintenance commit | `c9e2ad0` |
-| Package | `claude-desktop 5.11492.5-1` |
-| Internal application version | `5.11492.5` |
+| Package | `claude-desktop 6.28899.6-1` |
+| Internal application version | `6.28899.6` |
 | System application | `/usr/lib/claude-desktop/` |
 | Stock executable | `/usr/lib/claude-desktop/claude-desktop` |
-| Patched bundle | `.vite/build/index.chunk-DOKiptke.js` |
-| User-local runtime | `~/.local/share/claude-liquid-glass/5.11492.5/app/` |
+| Patched bundle | `.vite/build/index.chunk-DqepnCaA.js` |
+| User-local runtime | `~/.local/share/claude-liquid-glass/6.28899.6/app/` |
 | Desktop entry override | `~/.local/share/applications/com.anthropic.Claude.desktop` |
 
 Original `resources/app.asar` SHA-256:
 
 ```text
-33a8a05f5704a7159711c7aa9ab99086ea2b04f17ac9e494fb1df54c19a142e6
+525099554f001cc05de38c9c7a22e57a76a4f2a20ac6f3aedef0bb6a7392d12b
 ```
 
 The repository owns only integration scripts/styles/docs. System binaries, original application code, copied resources, account profiles, and build archives remain outside Git. [Hyprglass Liquid](https://github.com/adenanteng/hyprglass-liquid) owns optics; [dotfiles](https://github.com/adenanteng/dotfiles) owns the selected daily desktop configuration. Do not overwrite either as an incidental application patch.
@@ -62,8 +62,8 @@ Electron can rewrite argv into one combined string, so splitting on NUL and test
 | --- | --- |
 | `.local/bin/claude-liquid-glass` | Installed guarded launcher |
 | `.local/bin/claude-liquid-glass-rollback` | Small shell entry point to the installed Python rollback helper |
-| `.local/share/claude-liquid-glass/5.11492.5/app/` | Complete copied runtime, including patched `resources/app.asar` |
-| `.local/share/claude-liquid-glass/5.11492.5/build-info.json` | Version, source/patched archive SHA-256, modified bundle list |
+| `.local/share/claude-liquid-glass/6.28899.6/app/` | Complete copied runtime, including patched `resources/app.asar` |
+| `.local/share/claude-liquid-glass/6.28899.6/build-info.json` | Version, source/patched archive SHA-256, modified bundle list |
 | `.local/share/claude-liquid-glass/rollback.py` | Installed recovery implementation |
 | `.local/state/claude-liquid-glass/install-state.json` | Destination paths, optional backup paths, installed checksums, installed version |
 | `.local/state/claude-liquid-glass/backups/` | Original launcher/desktop files and locally retained upgrade records |

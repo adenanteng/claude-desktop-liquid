@@ -95,7 +95,7 @@ Extract the currently supported native bundle:
 ```bash
 python3 "$LIQUID_TRIAL_ROOT/inspect-asar.py" \
   /usr/lib/claude-desktop/resources/app.asar \
-  --extract '.vite/build/index.chunk-DOKiptke.js' \
+  --extract '.vite/build/index.chunk-DqepnCaA.js' \
   --out "$LIQUID_TRIAL_ROOT/native.js"
 ```
 

@@ -2,9 +2,9 @@ from pathlib import Path
 import json,struct,hashlib,shutil,re,subprocess,os
 base=Path(__file__).resolve().parent
 source=Path('/usr/lib/claude-desktop')
-app=Path.home()/'.local/share/claude-liquid-glass/5.11492.5/app'
+app=Path.home()/'.local/share/claude-liquid-glass/6.28899.6/app'
 archive=source/'resources/app.asar'
-expected='33a8a05f5704a7159711c7aa9ab99086ea2b04f17ac9e494fb1df54c19a142e6'
+expected='525099554f001cc05de38c9c7a22e57a76a4f2a20ac6f3aedef0bb6a7392d12b'
 assert hashlib.sha256(archive.read_bytes()).hexdigest()==expected,'Untested Claude archive; inspect the new build before patching'
 for proc in Path('/proc').glob('[0-9]*'):
     try: executable=os.readlink(proc/'exe')
@@ -26,29 +26,25 @@ def read(name):
     with archive.open('rb') as f:
         f.seek(data_start+int(n['offset']));return f.read(n['size'])
 pkg=json.loads(read('package.json'))
-assert pkg['version']=='5.11492.5','Untested Claude version; original installation remains unchanged'
-main_name='.vite/build/index.chunk-DOKiptke.js'
+assert pkg['version']=='6.28899.6','Untested Claude version; original installation remains unchanged'
+main_name='.vite/build/index.chunk-DqepnCaA.js'
 raw=read(main_name).decode()
-old='Co=new u.BrowserWindow(e),Ni(Co.webContents,Mi.MAIN_WINDOW)'
-new='Co=new u.BrowserWindow({...e,...process.platform==="linux"?{transparent:!0,backgroundColor:"#00000000"}:{}}),Ni(Co.webContents,Mi.MAIN_WINDOW)'
+old='(e=>oDe(new u.BrowserWindow(e)))'
+new='(e=>oDe(new u.BrowserWindow({...e,...process.platform==="linux"?{transparent:!0,backgroundColor:"#00000000"}:{}})))'
 assert raw.count(old)==1,'Main window constructor changed'
 raw=raw.replace(old,new)
-old='Co?.setBackgroundColor(t),fcr({signedIn:e})'
-new='Co?.setBackgroundColor(process.platform==="linux"?"#00000000":t),fcr({signedIn:e})'
+old='ao?.setBackgroundColor(t),t1i({signedIn:e})'
+new='ao?.setBackgroundColor(process.platform==="linux"?"#00000000":t),t1i({signedIn:e})'
 assert raw.count(old)==1,'Theme background update changed'
 raw=raw.replace(old,new)
 css=(base/'glass.css').read_text()
 shell_css=(base/'shell.css').read_text()
 hook='function claudeLiquidSurface(w,kind){if(process.platform!=="linux")return;w.on("did-finish-load",()=>{w.insertCSS(kind==="shell"?'+json.dumps(shell_css)+':'+json.dumps(css)+',{cssOrigin:"user"}).catch(e=>console.error("[claude-liquid] CSS injection failed",e));});}'
-old='function rDe(e){return'
+old='function oDe(e){return ao=e,Er(ao.webContents,Tr.MAIN_WINDOW),BEe(ao),ao}'
 assert raw.count(old)==1
-raw=raw.replace(old,hook+old)
-old='Ni(Co.webContents,Mi.MAIN_WINDOW),BEe(Co)'
-new='Ni(Co.webContents,Mi.MAIN_WINDOW),claudeLiquidSurface(Co.webContents,"shell"),BEe(Co)'
-assert raw.count(old)==1
-raw=raw.replace(old,new)
-old='Ni(r,Mi.CLAUDE_AI_WEB,{persistWhile:e.persistWhile,keepRotatingWhile:e.keepRotatingWhile}),e.watch(r)'
-new='Ni(r,Mi.CLAUDE_AI_WEB,{persistWhile:e.persistWhile,keepRotatingWhile:e.keepRotatingWhile}),claudeLiquidSurface(r,"view"),e.watch(r)'
+raw=raw.replace(old,hook+'function oDe(e){return ao=e,Er(ao.webContents,Tr.MAIN_WINDOW),claudeLiquidSurface(ao.webContents,"shell"),BEe(ao),ao}')
+old='Er(r,Tr.CLAUDE_AI_WEB,{persistWhile:e.persistWhile,keepRotatingWhile:e.keepRotatingWhile}),e.watch(r)'
+new='Er(r,Tr.CLAUDE_AI_WEB,{persistWhile:e.persistWhile,keepRotatingWhile:e.keepRotatingWhile}),claudeLiquidSurface(r,"view"),e.watch(r)'
 assert raw.count(old)==1
 raw=raw.replace(old,new)
 subprocess.run(['node','--check'],input=raw,text=True,check=True)

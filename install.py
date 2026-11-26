@@ -2,7 +2,7 @@ from pathlib import Path
 import hashlib,json,shutil,datetime,subprocess
 base=Path(__file__).resolve().parent
 home=Path.home();data=home/'.local/share/claude-liquid-glass';state=home/'.local/state/claude-liquid-glass'
-info=json.loads((data/'5.11492.5/build-info.json').read_text())
+info=json.loads((data/'6.28899.6/build-info.json').read_text())
 assert hashlib.sha256(Path('/usr/lib/claude-desktop/resources/app.asar').read_bytes()).hexdigest()==info['original_asar_sha256'],'Installed Claude changed; do not install this launcher.'
 assert not (state/'install-state.json').exists(),'Local launcher is already installed; inspect it before reinstalling.'
 backup=state/'backups'/datetime.datetime.now().strftime('%Y%m%d-%H%M%S');backup.mkdir(parents=True)
