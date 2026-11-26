@@ -180,5 +180,12 @@ The next maintainer should preserve this split of native shell and view, inspect
 
 ### 6.28899.6 opaque rail and transcript strip (2026-11-26)
 
-After the 6.x port the user reported an opaque right-hand panel and a dark vertical strip beside the chat. The cause was derived statically from the bundled frontend (`resources/ion-dist.asar`) because the application hosting the maintenance session could not be rebuilt or probed: the docked session rail is a separate `.cds-pane-ground.bg-surface-2[data-session-rail-flat]` (not under `.tiles-shell`), and `.epitaxy-own-scroll-layer` plus a `::before` strip repaint `--tile-shell-ground`. The theme fixture reproduces both and failed on the previous CSS. A local, uncommitted comparison against the real frontend stylesheets with a hand-built DOM reproduced the opaque scroller/strip and the engine-glass rail fills and showed them cleared with the new rules. No live metadata probe was taken, so the exact live element is inferred, not observed.
+After the 6.x port the user reported an opaque right-hand panel and a dark vertical strip beside the chat. A first fix derived from the bundled frontend (`resources/ion-dist.asar`) matched the wrong elements and changed nothing visible, even though the rebuilt runtime was the one running. A temporary diagnostic runtime (the recipe in [ASAR-INSPECTION.md](ASAR-INSPECTION.md); removed afterwards) then recorded structural metadata only, from a real 6.28899.6 view with the production CSS already injected, so it lists what stayed opaque:
 
+| Live element | Why it stayed opaque |
+| --- | --- |
+| `[data-epitaxy-rail-column][data-session-rail-flat]` | The docked rail does **not** carry `.cds-pane-ground`; it is an absolute sibling inside the pane overlay, so the earlier `.cds-pane-ground` selectors never matched |
+| `[data-own-layer-gutter]` | A 32px, near-full-height ground strip beside the transcript scroller: the dark vertical strip |
+| `[data-engine-backdrop-unseen]::after` | A 44px engine-backdrop ground under the top chrome |
+
+The permanent selectors target those, and the fixture reproduces all three; it failed on the previous CSS. The earlier scroller and `.cds-pane-ground` rules were retained: they are harmless and cover non-overlay layouts, but the diagnostic cannot say whether they were ever needed. The lesson is to probe the real view instead of inferring structure from bundled CSS and component strings.

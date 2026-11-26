@@ -19,7 +19,9 @@ with tempfile.TemporaryDirectory(prefix='claude-glass-theme-') as directory:
     [data-tiles-viewport] .tiles-shell { background: var(--tile-shell-ground); }
     html[data-own-scroll-layers] .dframe-root:not([data-engine-backdrop-on]) [data-tiles-viewport] .tiles-shell .epitaxy-own-scroll-layer { background: var(--tile-shell-ground) local; }
     html[data-own-scroll-layers] .dframe-root:not([data-engine-backdrop-on]) [data-tiles-viewport] .tiles-shell .epitaxy-own-scroll-layer[data-autoscroll-container] > .min-h-full:before { content: ""; background: var(--tile-shell-ground); position: absolute; width: 2rem; inset-block: 0; inset-inline-end: 100%; }
-    .dframe-root [data-pane-overlay] .epitaxy-overlay-rail-shift.cds-pane-ground[data-session-rail-flat] { background-color: var(--engine-rail-solid); }
+    .dframe-root [data-pane-overlay] [data-session-rail-flat] { background-color: var(--engine-rail-solid); }
+    [data-own-layer-gutter] { position: absolute; width: 32px; height: 100px; background: color(srgb .098 .098 .098); }
+    [data-engine-backdrop-unseen]::after { content: ""; position: absolute; width: 100px; height: 44px; background: color(srgb .098 .098 .098); }
     [data-session-rail-flat] [data-rail-section] { background-color: rgb(40,40,40); }
     </style><style>''' + css + '''</style>
     <div id="root"><div class="cds-root contents"><div class="root"><div class="grid w-full overflow-hidden bg-surface-1">
@@ -31,7 +33,7 @@ with tempfile.TemporaryDirectory(prefix='claude-glass-theme-') as directory:
     <section class="epitaxy-chat-panel"><div class="sticky bottom-0 bg-[var(--epitaxy-transcript-surface,var(--cds-surface-1))]" style="background:rgb(25,25,25)"><div class="group/approval-dock" style="background:rgb(25,25,25)"><section class="epitaxy-prompt" data-cds-dock-masked>
     <div data-cds-dock-group><div class="rounded-composer"><div contenteditable="true">Prompt</div></div></div>
     <button style="background:rgb(100,110,120)">Control</button></section></div></div></section></div><div class="dframe-root"><div data-tiles-viewport><div class="tiles-shell" id="scroll-shell"><div class="epitaxy-own-scroll-layer" data-autoscroll-container id="own-scroll"><div class="min-h-full" id="min-full" style="position:relative"><span>Transcript</span><div id="tool-card" style="background:rgb(48,48,48)">Tool card</div></div></div></div></div>
-    <div data-pane-overlay><div class="epitaxy-overlay-rail-shift cds-pane-ground bg-surface-2" data-session-rail-flat id="overlay-rail"><div data-rail-card class="bg-page" id="rail-card"><div data-rail-section id="rail-section"><button id="rail-env-action" style="background:rgb(90,100,110)">Env</button></div></div></div></div></div>
+    <div data-own-layer-gutter id="gutter"></div><div data-engine-backdrop-unseen id="unseen"></div><div data-pane-overlay><div class="epitaxy-overlay-rail-shift bg-surface-2" data-epitaxy-rail-column data-session-rail-flat id="overlay-rail"><div data-rail-card class="bg-page" id="rail-card"><div data-rail-section id="rail-section"><button id="rail-env-action" style="background:rgb(90,100,110)">Env</button></div></div></div></div></div>
     <video></video></main></div></div></div></div>
     <script>
     document.documentElement.dataset.ownScrollLayers = '';
@@ -59,6 +61,8 @@ with tempfile.TemporaryDirectory(prefix='claude-glass-theme-') as directory:
           getComputedStyle(document.querySelector('#own-scroll')).backgroundColor !== 'rgba(0, 0, 0, 0)' ||
           getComputedStyle(document.querySelector('#min-full'), '::before').backgroundColor !== 'rgba(0, 0, 0, 0)' ||
           getComputedStyle(document.querySelector('#tool-card')).backgroundColor !== 'rgb(48, 48, 48)' ||
+          getComputedStyle(document.querySelector('#gutter')).backgroundColor !== 'rgba(0, 0, 0, 0)' ||
+          getComputedStyle(document.querySelector('#unseen'), '::after').backgroundColor !== 'rgba(0, 0, 0, 0)' ||
           getComputedStyle(document.querySelector('#overlay-rail')).backgroundColor !== 'rgba(0, 0, 0, 0)' ||
           getComputedStyle(document.querySelector('#rail-card')).backgroundColor !== 'rgba(0, 0, 0, 0)' ||
           getComputedStyle(document.querySelector('#rail-section')).backgroundColor !== 'rgba(0, 0, 0, 0)' ||

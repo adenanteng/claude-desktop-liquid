@@ -50,11 +50,19 @@ main.bg-surface-1, main.bg-bg-100 {
 .tiles-shell .epitaxy-own-scroll-layer[data-autoscroll-container] > .min-h-full::before {
   background: transparent !important;
 }
-/* Session rail ("Environment" panel): an absolutely positioned `.cds-pane-ground.bg-surface-2`
-   that sits beside, not inside, the tile shell; clear it and its cards, keep their content. */
-[data-session-rail-flat].cds-pane-ground,
+/* Session rail ("Environment" panel). Measured on the live 6.28899.6 view: the docked rail is
+   `[data-epitaxy-rail-column][data-session-rail-flat]` (class list without `.cds-pane-ground`),
+   a sibling of the tile shell inside the pane overlay. Clear its fill, its cards, and sections. */
+[data-epitaxy-rail-column],
+[data-session-rail-flat],
 [data-session-rail-flat] [data-rail-card],
 [data-session-rail-flat] [data-rail-section],
 .dframe-root .cds-pane-ground {
+  background: transparent !important;
+}
+/* Measured: a 32px-wide full-height gutter strip beside the transcript scroller, and the engine
+   backdrop's `::after` ground strip under the top chrome. Both are opaque ground fills. */
+[data-own-layer-gutter],
+[data-engine-backdrop-unseen]::after {
   background: transparent !important;
 }
