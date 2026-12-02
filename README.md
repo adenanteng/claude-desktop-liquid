@@ -20,6 +20,18 @@ The patch runs from a **user-local application copy**. It leaves the installed s
 
 Blur, refraction, and glass-edge lighting come from the compositor. The intended companion is **[hyprglass-liquid](https://github.com/adenanteng/hyprglass-liquid)**; this repository supplies the transparent application surfaces, not the compositor effects.
 
+## See it in action
+
+<p align="center">
+  <img src="assets/claude.webp" alt="Claude Desktop home screen as a translucent window with a tinted sidebar over an animated wallpaper on Hyprland" width="100%">
+</p>
+
+<p align="center">
+  <img src="assets/claude-demo.webp" alt="Moving the Claude window over a live video wallpaper; the wallpaper stays visible and softly blurred behind the glass" width="100%">
+</p>
+
+<p align="center"><sub>Claude Desktop 6.28899.6, dark theme, Hyprland 0.57 with <a href="https://github.com/adenanteng/hyprglass-liquid">hyprglass-liquid</a> over a live video wallpaper. <a href="assets/claude-demo.mp4">Full-quality MP4</a>.</sub></p>
+
 ## Maintainer and agent handoff
 
 Start with [AGENTS.md](AGENTS.md) when continuing this project without the original conversation. The complete English handoff covers:
